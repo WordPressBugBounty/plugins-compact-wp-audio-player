@@ -95,6 +95,8 @@ function sc_embed_player_handler($atts, $content = null) {
                         if (auto_loop == "true") {
                             loopSound("btnplay_<?php echo esc_attr($ids); ?>");
                         } else {
+                            //Reset the position so the next play works on Safari.
+                            soundManager.setPosition("btnplay_<?php echo esc_attr($ids); ?>", 0);
                             document.getElementById("btnplay_<?php echo esc_attr($ids); ?>").style.display = "inline";
                             document.getElementById("btnstop_<?php echo esc_attr($ids); ?>").style.display = "none";
                         }

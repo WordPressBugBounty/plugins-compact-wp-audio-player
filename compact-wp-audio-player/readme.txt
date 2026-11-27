@@ -3,8 +3,8 @@ Contributors: Tips and Tricks HQ, mbrsolution
 Donate link: https://www.tipsandtricks-hq.com/development-center
 Tags: audio, audio player, embed, media, media player, mp3, mp3 player, music, music player, podcast
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.9.15
+Tested up to: 7.2
+Stable tag: 1.9.16
 License: GPLv2 or later
 
 A Compact WP Audio Player Plugin that is compatible with all major browsers and devices (Android, iPhone, iPad)
@@ -67,6 +67,9 @@ Yes
 None
 
 == Changelog ==
+
+= 1.9.16 =
+- Fixed an issue on Safari where the audio would only play on every other click after the track finished. The playback position is now reset when a track ends.
 
 = 1.9.15 =
 - Using the `wp_safe_remote_get` function instead of `wp_remote_get` to get the file headers.

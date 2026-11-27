@@ -3,7 +3,7 @@
   Plugin Name: Compact Audio Player
   Plugin URI: https://www.tipsandtricks-hq.com/wordpress-audio-music-player-plugin-4556
   Description: Plays a specified audio file (.mp3 or .ogg) using a simple and compact audio player. The audio player is compatible with all major browsers and devices (Android, iPhone).
-  Version: 1.9.15
+  Version: 1.9.16
   Author: Tips and Tricks HQ
   Author URI: https://www.tipsandtricks-hq.com/
   License: GPL
@@ -11,7 +11,7 @@
 
  //Prefix - scap_
 
-define('SC_AUDIO_PLUGIN_VERSION', '1.9.15');
+define('SC_AUDIO_PLUGIN_VERSION', '1.9.16');
 define('SC_AUDIO_BASE_URL', plugins_url('/', __FILE__));
 define('SC_AUDIO_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -78,6 +78,8 @@ function scap_footer_code() {
                             loopSound('btnplay_' + ids);
                         }
                         else {
+                            //Reset the position so the next play works on Safari.
+                            soundManager.setPosition('btnplay_' + ids, 0);
                             document.getElementById('btnplay_' + ids).style.display = 'inline';
                             document.getElementById('btnstop_' + ids).style.display = 'none';
                         }
@@ -103,6 +105,8 @@ function scap_footer_code() {
         function loopSound(soundID)
         {
             window.setTimeout(function() {
+                //Reset the position so the replay works on Safari.
+                soundManager.setPosition(soundID, 0);
                 soundManager.play(soundID, {onfinish: function() {
                         loopSound(soundID);
                     }});
