@@ -70,7 +70,7 @@ function sc_embed_player_handler($atts, $content = null) {
 
     $player_cont = '<div class="compact_audio_player_wrapper">';//Add a wrapper so it works with the block themes.
     $player_cont .= '<div class="' . esc_attr($class) . '">';
-    $player_cont .= '<input type="button" id="btnplay_' . $ids . '" class="myButton_play" onClick="play_mp3(\'play\',\'' . $ids . '\',\'' . esc_url($fileurl) . '\',\'' . esc_attr($volume) . '\',\'' . esc_attr($loops) . '\');show_hide(\'play\',\'' . $ids . '\');" />';
+    $player_cont .= '<input type="button" id="btnplay_' . $ids . '" class="myButton_play" onClick="play_mp3(\'play\',\'' . $ids . '\',\'' . esc_js(esc_url($fileurl)) . '\',\'' . esc_attr($volume) . '\',\'' . esc_attr($loops) . '\');show_hide(\'play\',\'' . $ids . '\');" />';
     $player_cont .= '<input type="button"  id="btnstop_' . $ids . '" style="display:none" class="myButton_stop" onClick="play_mp3(\'stop\',\'' . $ids . '\',\'\',\'' . esc_attr($volume) . '\',\'' . esc_attr($loops) . '\');show_hide(\'stop\',\'' . $ids . '\');" />';
     $player_cont .= '<div id="sm2-container"><!-- flash movie ends up here --></div>';
     $player_cont .= '</div>';
@@ -87,7 +87,7 @@ function sc_embed_player_handler($atts, $content = null) {
                 var mySound = soundManager.createSound({
                     id: "btnplay_<?php echo esc_attr($ids); ?>",
                     volume: "<?php echo esc_attr($volume); ?>",
-                    url: "<?php echo esc_url($fileurl); ?>"
+                    url: <?php echo wp_json_encode(esc_url_raw($fileurl)); ?>
                 });
                 var auto_loop = "<?php echo $loops; ?>";
                 mySound.play({
